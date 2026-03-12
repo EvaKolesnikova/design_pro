@@ -1,0 +1,54 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+<h1>Новая заявка</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <div>
+        <label for="{{ form.category.id_for_label }}">{{ form.category.label }}:</label>
+        {{ form.category }}
+        {% if form.category.errors %}
+            <div style="color: red;">{{ form.category.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}:</label>
+        {{ form.title }}
+        {% if form.title.errors %}
+            <div style="color: #d65a4f;">{{ form.title.errors }}</div>
+        {% endif %}
+        {% if form.title.help_text %}
+            <small>{{ form.title.help_text }}</small>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+        {{ form.description }}
+        {% if form.description.errors %}
+            <div style="color: #d65a4f;">{{ form.description.errors }}</div>
+        {% endif %}
+        {% if form.description.help_text %}
+            <small>{{ form.description.help_text }}</small>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.room_plan.id_for_label }}">{{ form.room_plan.label }}:</label>
+        {{ form.room_plan }}
+        {% if form.room_plan.errors %}
+            <div style="color: #d65a4f;">{{ form.room_plan.errors }}</div>
+        {% endif %}
+        {% if form.room_plan.help_text %}
+            <small>{{ form.room_plan.help_text }}</small>
+        {% endif %}
+    </div>
+    
+    <button type="submit">Отправить заявку</button>
+</form>
+
+<p><a href="{% url 'dashboard' %}">Назад в личный кабинет</a></p>
+{% endblock %}

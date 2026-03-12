@@ -1,0 +1,59 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+<h1>Панель администратора</h1>
+<p><a href="{% url 'category_create' %}">Добавить категорию</a></p>
+
+<h2>Все заявки</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Пользователь</th>
+            <th>Заголовок</th>
+            <th>Категория</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for request in requests_list %}
+        <tr>
+            <td>{{ request.user.username }}</td>
+            <td>{{ request.title }}</td>
+            <td>{{ request.category }}</td>
+            <td>{{ request.get_status_display }}</td>
+            <td>
+                <a href="{% url 'request_status' request.pk %}">Изменить статус</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Заявок нет</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Категории</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Описание</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for category in categories %}
+        <tr>
+            <td>{{ category.name }}</td>
+            <td>{{ category.description }}</td>
+            <td>
+                <a href="{% url 'category_update' category.pk %}">Изменить</a> | 
+                <a href="{% url 'category_delete' category.pk %}">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Категорий нет</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

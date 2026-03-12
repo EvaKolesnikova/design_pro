@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+<h1>Удаление заявки</h1>
+<p>Вы уверены, что хотите удалить заявку "<strong>{{ obj.title }}</strong>"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background-color: #d65a4f;">Да, удалить</button>
+</form>
+
+<p><a href="/">← На главную</a> | <a href="{% url 'dashboard' %}">Отмена</a></p>
+{% endblock %}

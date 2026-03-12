@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Design.pro</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav { margin-bottom: 20px; padding: 10px; background: #f0f0f0; }
+        nav a { margin-right: 15px; text-decoration: none; color: #333; }
+        table { border-collapse: collapse; width: 100%; }
+        form { max-width: 600px; }
+        table { width: 100%; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        form div { margin-bottom: 15px; }
+        form input, form textarea, form select { width: 100%; padding: 8px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Главная</a>
+    {% if user.is_authenticated %}
+        {% if user.is_staff %}
+            <a href="{% url 'admin_dashboard' %}">Панель администратора</a>
+            <a href="/admin/">Панель администратора Django</a>
+        {% else %}
+            <a href="{% url 'dashboard' %}">Личный кабинет</a>
+        {% endif %}
+        <a href="{% url 'logout' %}">Выход ({{ user.username }})</a>
+    {% else %}
+        <a href="{% url 'login' %}">Вход</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+</nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

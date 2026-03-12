@@ -1,0 +1,46 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+<h1>Регистрация</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.username.id_for_label }}">{{ form.username.label }}:</label><br>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <div style="color: red;">{{ form.username.errors }}</div>
+        {% endif %}
+        {% if form.username.help_text %}
+            <small style="color: gray;">{{ form.username.help_text }}</small>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}:</label><br>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+            <div style="color: red;">{{ form.password1.errors }}</div>
+        {% endif %}
+        {% if form.password1.help_text %}
+            <small style="color: gray;">{{ form.password1.help_text }}</small>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 15px;">
+        <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}:</label><br>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+            <div style="color: red;">{{ form.password2.errors }}</div>
+        {% endif %}
+        {% if form.password2.help_text %}
+            <small style="color: gray;">{{ form.password2.help_text }}</small>
+        {% endif %}
+    </div>
+    
+    <button type="submit">Зарегистрироваться</button>
+</form>
+
+<p><a href="{% url 'main' %}">← На главную</a> | <a href="{% url 'login' %}">Уже есть аккаунт? Войти</a></p>
+{% endblock %}
