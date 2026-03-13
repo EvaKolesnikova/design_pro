@@ -1,0 +1,43 @@
+{% extends "portal/base.html" %}
+
+{% block content %}
+<h1>Изменение статуса заявки</h1>
+
+<p><strong>Заявка:</strong> {{ obj.title }}</p>
+<p><strong>Текущий статус:</strong> {{ obj.get_status_display }}</p>
+
+{% if form.errors %}
+    <div class="error">
+        <h3>Ошибки в форме:</h3>
+        <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <label for="{{ form.status.id_for_label }}">{{ form.status.label }}:</label>
+    {{ form.status }}
+    
+    <label for="{{ form.design_image.id_for_label }}">Изображение дизайна:</label>
+    {{ form.design_image }}
+    <small>Обязательно для статуса "Выполнено"</small>
+    
+    <label for="{{ form.admin_comment.id_for_label }}">Комментарий:</label>
+    {{ form.admin_comment }}
+    <small>Обязательно для статуса "Принято в работу"</small>
+    
+    <button type="submit">Сохранить</button>
+</form>
+
+<p><a href="/admin/dashboard/">← Назад в панель администратора</a></p>
+{% endblock %}

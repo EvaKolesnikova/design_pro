@@ -6,49 +6,33 @@
 <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     
-    <div>
-        <label for="{{ form.category.id_for_label }}">{{ form.category.label }}:</label>
-        {{ form.category }}
-        {% if form.category.errors %}
-            <div style="color: red;">{{ form.category.errors }}</div>
-        {% endif %}
-    </div>
+    <label for="{{ form.category.id_for_label }}">{{ form.category.label }}:</label>
+    {{ form.category }}
+    {% if form.category.errors %}
+        <div class="error">{{ form.category.errors }}</div>
+    {% endif %}
     
-    <div>
-        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}:</label>
-        {{ form.title }}
-        {% if form.title.errors %}
-            <div style="color: #d65a4f;">{{ form.title.errors }}</div>
-        {% endif %}
-        {% if form.title.help_text %}
-            <small>{{ form.title.help_text }}</small>
-        {% endif %}
-    </div>
+    <label for="{{ form.title.id_for_label }}">{{ form.title.label }}:</label>
+    {{ form.title }}
+    {% if form.title.errors %}
+        <div class="error">{{ form.title.errors }}</div>
+    {% endif %}
     
-    <div>
-        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
-        {{ form.description }}
-        {% if form.description.errors %}
-            <div style="color: #d65a4f;">{{ form.description.errors }}</div>
-        {% endif %}
-        {% if form.description.help_text %}
-            <small>{{ form.description.help_text }}</small>
-        {% endif %}
-    </div>
+    <label for="{{ form.description.id_for_label }}">{{ form.description.label }}:</label>
+    {{ form.description }}
+    {% if form.description.errors %}
+        <div class="error">{{ form.description.errors }}</div>
+    {% endif %}
     
-    <div>
-        <label for="{{ form.room_plan.id_for_label }}">{{ form.room_plan.label }}:</label>
-        {{ form.room_plan }}
-        {% if form.room_plan.errors %}
-            <div style="color: #d65a4f;">{{ form.room_plan.errors }}</div>
-        {% endif %}
-        {% if form.room_plan.help_text %}
-            <small>{{ form.room_plan.help_text }}</small>
-        {% endif %}
-    </div>
+    <label for="{{ form.room_plan.id_for_label }}">{{ form.room_plan.label }}:</label>
+    {{ form.room_plan }}
+    {% if form.room_plan.errors %}
+        <div class="error">{{ form.room_plan.errors }}</div>
+    {% endif %}
+    <small>Форматы: jpg, jpeg, png, bmp. Максимум 2 МБ.</small>
     
     <button type="submit">Отправить заявку</button>
 </form>
 
-<p><a href="{% url 'dashboard' %}">Назад в личный кабинет</a></p>
+<p><a href="/dashboard/">← Назад в личный кабинет</a></p>
 {% endblock %}

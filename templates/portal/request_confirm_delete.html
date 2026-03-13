@@ -2,12 +2,19 @@
 
 {% block content %}
 <h1>Удаление заявки</h1>
-<p>Вы уверены, что хотите удалить заявку "<strong>{{ obj.title }}</strong>"?</p>
+
+<p>Вы уверены, что хотите удалить заявку?</p>
+
+<div style="padding: 20px; margin: 20px 0;">
+    <p><strong>Название:</strong> {{ obj.title }}</p>
+    <p><strong>Категория:</strong> {{ obj.category }}</p>
+    <p><strong>Статус:</strong> {{ obj.get_status_display }}</p>
+    <p><strong>Дата создания:</strong> {{ obj.created_at|date:"d.m.Y H:i" }}</p>
+</div>
 
 <form method="post">
     {% csrf_token %}
-    <button type="submit" style="background-color: #d65a4f;">Да, удалить</button>
+    <button type="submit" class="btn-danger">Да, удалить</button>
+    <a href="/dashboard/"><button type="button">Отмена</button></a>
 </form>
-
-<p><a href="/">← На главную</a> | <a href="{% url 'dashboard' %}">Отмена</a></p>
 {% endblock %}

@@ -1,19 +1,51 @@
-{% extends 'portal/base.html' %}
+{% extends "portal/base.html" %}
 
 {% block content %}
-<div style="max-width: 800px; margin: 0 auto;">
-    <h1 style="margin-bottom: 20px;">Дизайн-студия «Design.pro»</h1>
-    
-    <div style="padding: 30px; border-radius: 8px; margin-bottom: 30px;">
-        <h2>Добро пожаловать!</h2>
-        <p>Мы создаём уникальные интерьеры для ваших помещений.</p>
-        <p>На нашем портале вы можете:</p>
-        <ul style="margin: 15px 0; padding-left: 30px;">
-            <li>Оставить заявку на разработку дизайна</li>
-            <li>Загрузить план помещения</li>
-            <li>Отслеживать статус вашей заявки</li>
-            <li>Получить готовые дизайн-проекты</li>
-        </ul>
+<h1>Дизайн-студия «Design.pro»</h1>
+<p>Добро пожаловать на портал студии дизайна интерьеров.</p>
+
+{% if user.is_authenticated %}
+    <div style="padding: 20px; margin: 20px 0;">
+        <h3>Заявок в работе: {{ in_progress_count }}</h3>
     </div>
-</div>
+
+    <h2>Последние выполненные заявки</h2>
+
+    {% if completed_requests %}
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Фото</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in completed_requests %}
+            <tr>
+                <td>{{ request.created_at|date:"d.m.Y" }}</td>
+                <td>{{ request.title }}</td>
+                <td>{{ request.category }}</td>
+                <td>
+                    {% if request.design_image %}
+                        <img src="{{ request.design_image.url }}" alt="Дизайн" style="max-width: 200px; max-height: 150px;">
+                    {% else %}
+                        Нет фото
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Выполненных заявок пока нет.</p>
+    {% endif %}
+{% else %}
+    <div style="margin-top: 30px;">
+        <p>Для создания заявки необходимо зарегистрироваться или войти.</p>
+        <a href="/register/"><button>Зарегистрироваться</button></a>
+        <a href="/login/"><button>Войти</button></a>
+    </div>
+{% endif %}
 {% endblock %}

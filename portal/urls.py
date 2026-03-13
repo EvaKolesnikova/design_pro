@@ -9,9 +9,8 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
     path('request/create/', views.create_request, name='request_create'),
     path('request/<int:pk>/delete/', views.delete_request, name='request_delete'),
-    path('staff/dashboard/', views.admin_dashboard, name='admin_dashboard'),
-    path('staff/request/<int:pk>/status/', views.update_request_status, name='request_status'),
-    path('staff/category/create/', views.CategoryCreate.as_view(), name='category_create'),
-    path('staff/category/<int:pk>/update/', views.CategoryUpdate.as_view(), name='category_update'),
-    path('staff/category/<int:pk>/delete/', views.CategoryDelete.as_view(), name='category_delete'),
+    path('admin/dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('admin/request/<int:pk>/status/', views.change_status, name='change_status'),
+    path('admin/category/create/', views.category_create, name='category_create'),
+    path('admin/category/<int:pk>/delete/', views.category_delete, name='category_delete'),
 ]

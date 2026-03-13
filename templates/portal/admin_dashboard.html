@@ -2,14 +2,18 @@
 
 {% block content %}
 <h1>Панель администратора</h1>
-<p><a href="{% url 'category_create' %}">Добавить категорию</a></p>
+
+<p><a href="/admin/category/create/"><button>Добавить категорию</button></a></p>
 
 <h2>Все заявки</h2>
-<table border="1">
+
+{% if requests_list %}
+<table>
     <thead>
         <tr>
+            <th>Дата</th>
             <th>Пользователь</th>
-            <th>Заголовок</th>
+            <th>Название</th>
             <th>Категория</th>
             <th>Статус</th>
             <th>Действия</th>
@@ -18,22 +22,28 @@
     <tbody>
         {% for request in requests_list %}
         <tr>
+            <td>{{ request.created_at|date:"d.m.Y H:i" }}</td>
             <td>{{ request.user.username }}</td>
             <td>{{ request.title }}</td>
             <td>{{ request.category }}</td>
             <td>{{ request.get_status_display }}</td>
             <td>
-                <a href="{% url 'request_status' request.pk %}">Изменить статус</a>
+                <a href="/admin/request/{{ request.id }}/status/">
+                    <button>Изменить статус</button>
+                </a>
             </td>
         </tr>
-        {% empty %}
-        <tr><td colspan="5">Заявок нет</td></tr>
         {% endfor %}
     </tbody>
 </table>
+{% else %}
+<p>Заявок пока нет.</p>
+{% endif %}
 
 <h2>Категории</h2>
-<table border="1">
+
+{% if categories %}
+<table>
     <thead>
         <tr>
             <th>Название</th>
@@ -45,15 +55,17 @@
         {% for category in categories %}
         <tr>
             <td>{{ category.name }}</td>
-            <td>{{ category.description }}</td>
+            <td>{{ category.description|default:"—" }}</td>
             <td>
-                <a href="{% url 'category_update' category.pk %}">Изменить</a> | 
-                <a href="{% url 'category_delete' category.pk %}">Удалить</a>
+                <a href="/admin/category/{{ category.id }}/delete/">
+                    <button class="btn-danger">Удалить</button>
+                </a>
             </td>
         </tr>
-        {% empty %}
-        <tr><td colspan="3">Категорий нет</td></tr>
         {% endfor %}
     </tbody>
 </table>
+{% else %}
+<p>Категорий пока нет.</p>
+{% endif %}
 {% endblock %}

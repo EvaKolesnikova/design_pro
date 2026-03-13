@@ -16,28 +16,30 @@
     </style>
 </head>
 <body>
-<nav>
-    <a href="/">Главная</a>
-    {% if user.is_authenticated %}
-        {% if user.is_staff %}
-            <a href="{% url 'admin_dashboard' %}">Панель администратора</a>
-            <a href="/admin/">Панель администратора Django</a>
+    <nav>
+        <a href="/">Главная</a>
+        {% if user.is_authenticated %}
+            {% if user.is_staff %}
+                <a href="/admin/dashboard/">Панель администратора</a>
+                <a href="/superadmin/">Админка Django</a>
+            {% else %}
+                <a href="/dashboard/">Личный кабинет</a>
+            {% endif %}
+            <a href="/logout/">Выход ({{ user.username }})</a>
         {% else %}
-            <a href="{% url 'dashboard' %}">Личный кабинет</a>
+            <a href="/login/">Вход</a>
+            <a href="/register/">Регистрация</a>
         {% endif %}
-        <a href="{% url 'logout' %}">Выход ({{ user.username }})</a>
-    {% else %}
-        <a href="{% url 'login' %}">Вход</a>
-        <a href="{% url 'register' %}">Регистрация</a>
-    {% endif %}
-</nav>
+    </nav>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="{{ message.tags }}">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
 
-    {% block content %}{% endblock %}
+        {% block content %}{% endblock %}
+    </div>
 </body>
 </html>
